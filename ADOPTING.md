@@ -9,6 +9,7 @@ Use this guide to prepare the skills for your team's sources, editorial rules, a
 | `content-research` | Readable sources that describe a product change | Source owner, update date, rollout details, and which source takes precedence |
 | `content-update` | A research summary and the current article | Article URL or file, style guide, and areas to focus on |
 | `content-create` | Product evidence, article purpose, and audience | Style guide, terminology, article template, and required format |
+| `content-duplicate` | A set of articles or an accessible article index | Product research, audit scope, and whether the set is complete for that scope |
 
 Useful sources include:
 
@@ -16,6 +17,7 @@ Useful sources include:
 - Rollout trackers and support notes.
 - Designs and screenshots.
 - Existing Help articles and article indexes.
+- Product research to assess whether the supplied articles cover current product behavior.
 
 Provide material the assistant can access. A ticket or request ID is optional; use it to find related records.
 

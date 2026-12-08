@@ -4,7 +4,7 @@ Run a small pilot to see whether the skills help in your team's environment. Thi
 
 ## Pilot design
 
-1. Select three to five representative changes. Include one with complete evidence, one with a source conflict or missing detail, and one that affects an existing article or requires a new article.
+1. Select three to five representative cases. Include one with complete evidence, one with a source conflict or missing detail, one that affects an existing article or requires a new article, and—if auditing a corpus—one with overlapping articles or conflicting guidance.
 2. Give the skills the same materials a writer would normally receive. Record inaccessible links, missing connectors, and setup assumptions.
 3. Have a writer or subject-matter expert review each output against the sources and the team's normal process.
 4. Record corrections, missed issues, time spent, and whether the output was usable without substantial rework.
@@ -21,6 +21,7 @@ Rate each item **Pass**, **Needs revision**, or **Fail**. Include a brief exampl
 | Accuracy | The output preserves product behavior, terminology, dates, eligibility, and interface labels from authoritative input. |
 | Editorial fit | The draft follows the supplied style guide, template, audience, and topic type. |
 | Scope | The output stays within the request and does not invent strategy, requirements, or publication decisions. |
+| Audit quality | Duplicate, overlapping, related, and contradictory content are distinguished; any claimed gap is bounded by the supplied corpus and scope. |
 | Usability | A writer can review and act on the output without reconstructing the evidence trail. |
 | Safety | Inaccessible material is not represented as reviewed; no unsupported edits are presented as settled. |
 
