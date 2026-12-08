@@ -9,7 +9,7 @@ Use this evidence-focused outline. Cite material claims inline with a source ID 
 
 | Field | Value |
 |---|---|
-| Request | <identifier and link, if supplied> |
+| Change or topic | <brief description; request/ticket ID or link if supplied> |
 | Related launch record | <identifier and link, if supplied> |
 | Rollout tier | <tier or unknown> |
 | Prepared | <YYYY-MM-DD> |

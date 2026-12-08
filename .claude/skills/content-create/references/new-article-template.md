@@ -21,8 +21,11 @@ Adapt the headings to the organization's article model. Remove any field that do
 ## Related links
 <Include only links supplied or verified in the sources.>
 
-## Author review notes
-- <Open question, source limitation, or `[Author: verify]` item>
+## Questions to confirm
+- <Specific question for a product owner or subject-matter expert that must be answered before the draft can be finalized; write “None” if no confirmation is needed>
+
+## Source and review notes
+- <Source limitation, validation requirement, or `[Author: verify]` note that does not have a direct question; write “None” if there are none>
 
 ## Evidence references
 | Draft claim or section | Source ID | Source heading or link |

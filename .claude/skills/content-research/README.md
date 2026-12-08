@@ -11,10 +11,10 @@ Summarizes a product-change request and its source material for a Help Center co
 ## Example
 
 ```text
-/content-research Summarize <request-id> for content planning.
+/content-research Research this change using the attached product brief, launch notes, and screenshots. Cite the sources and call out conflicts or missing details.
 ```
 
-Provide a request identifier or source text, any additional links, and an optional output location. A linked launch/readiness record may contain important details. If system connectors are unavailable, provide the source text or files directly.
+Provide any readable product source: a brief, decision record, release note, ticket or project record, URL, pasted text, or uploaded document/spreadsheet/HTML file. Screenshots, design links, rollout trackers, and discussion notes can also help when the assistant can access them. A ticket/request ID is optional; use it when it helps locate sources. If a link or file cannot be read, provide its contents or ask the skill to record the access gap.
 
 ## Limits
 

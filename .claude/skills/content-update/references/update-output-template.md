@@ -9,7 +9,7 @@ Use this structure for a reviewable proposal. Cite the actual section names in t
 
 | Field | Value |
 |---|---|
-| Source research summary | <path or request identifier> |
+| Source research summary | <file path or brief source/topic description> |
 | Articles reviewed | <number> |
 | Articles with proposed changes | <number> |
 | Prepared | <YYYY-MM-DD> |
@@ -30,12 +30,12 @@ Use this structure for a reviewable proposal. Cite the actual section names in t
 > Quote only the relevant passage.
 
 ### Proposed changes
-| Action | Location | Current content | Proposed content | Evidence trail |
-|---|---|---|---|---|
-| Modify / Add / Remove | <section or step> | <text or N/A> | <text or N/A> | <research-summary section; source ID and source heading/link when available> |
+| Action | Location | Current content | Proposed content | Confidence / status | Evidence trail |
+|---|---|---|---|---|---|
+| Modify / Add / Remove / Hold | <section or step> | <text or N/A> | <text, N/A, or reason held> | High / Medium / Low / Unresolved | <research-summary section; source ID and source heading/link when available> |
 
-### Items to verify
-- <uncertain claim or missing interface wording>
+### Questions to confirm
+- <specific question for a product owner or subject-matter expert that must be answered before the draft can be finalized; write “None” if no confirmation is needed>
 
 ### Style notes
 - <relevant issue only; avoid rewriting unrelated text>
@@ -43,8 +43,8 @@ Use this structure for a reviewable proposal. Cite the actual section names in t
 ## Articles reviewed with no proposed change
 - <title> — <URL> — <brief reason>
 
-## Gaps and open questions
-- <question, missing source, or access limitation>
+## Source gaps and access limitations
+- <missing source, inaccessible material, or limitation that could not be resolved; write “None” if there are none>
 
 ## Sources used
 | Source | Contribution |
@@ -56,6 +56,8 @@ Use this structure for a reviewable proposal. Cite the actual section names in t
 ## Authoring reminders
 
 - Ground every proposed change in the research summary. If support is incomplete, flag it instead of asserting it.
+- Assign a confidence/status to each proposed action, not just to the article as a whole. Use Unresolved for any action blocked by conflicting or unclear evidence.
+- Include a distinct “Questions to confirm” section for questions a product owner or subject-matter expert must answer before the draft can be finalized. Keep source-access limitations in their own section.
 - Preserve the citation chain to original evidence whenever the research summary provides source IDs or links.
 - If sources conflict, mark the proposal Unresolved and explain what must be confirmed before the text is changed.
 - Preserve article structure and topic type unless the content owner asks for a broader change.

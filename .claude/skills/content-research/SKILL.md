@@ -13,20 +13,38 @@ The output is decision support, not a decision. It summarizes what the inputs sa
 
 ## Inputs
 
-Ask for a ticket or request identifier, unless the user has already supplied one. A linked launch or readiness ticket may contain the best product details. Optional inputs include rollout tier, additional source links, and a path for the output. Never invent identifiers or links.
+Start with the source material, not a ticket number. The user can provide one or more of the following:
 
-If the user provides source text or files instead of a ticket, proceed from those materials and note the missing system context.
+- Product briefs, launch or readiness documents, decision records, release notes, and specifications.
+- Issue, ticket, or project links/records, including relevant comments and linked records when an authorized connector can access them.
+- Public or authorized internal URLs.
+- Pasted text or uploaded files, such as Markdown, text, PDF, Word, spreadsheets/CSV, HTML, or XML.
+- Screenshots, design/mockup links, rollout trackers, or meeting/thread notes, when the assistant can read them.
+- Existing Help articles, an article index, or a content inventory when coverage overlap should be checked.
+
+The assistant can only use material it can actually read. Access to a URL, file type, or connected system depends on the host tools and permissions. If the user provides only an inaccessible link or a reference to a source without its contents, report the access gap and ask them to paste or upload it. A request or ticket identifier is optional and useful only when it enables access to relevant records. Other optional context includes audience, rollout tier, additional source links, and output location. Never invent identifiers, links, or source details.
+
+### Reading document and image files
+
+Text files and HTML can be read directly when available in the assistant's workspace or supplied as text. For PDF, Word (`.docx`), or Excel (`.xlsx`) sources, check the session's available skills for Anthropic's `pdf`, `docx`, or `xlsx` skill before attempting extraction. If running in Claude Code and the needed skill is unavailable, ask the user whether they want to install Anthropic's official `document-skills` plugin. If they agree, give them these Claude Code commands and wait for them to complete setup:
+
+```text
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+```
+
+Do not install it or run installation commands on the user's behalf. After installation, use the matching skill for the source file and inspect the extracted output for missing pages, tables, footnotes, formulas, or other material details. If the host is not Claude Code, the user declines, or the skill still cannot read the file, ask for the relevant content as text, PDF, or CSV as appropriate and record any limitations. For standalone images, use the host's vision capability if available; otherwise ask for a text transcription. Do not claim an image skill is included in Anthropic's document-skills plugin.
 
 ## Workflow
 
-### 1. Gather the request and linked sources
+### 1. Gather the supplied sources and context
 
-- Read the ticket or request and follow relevant links to paired launch/readiness records.
-- Check descriptions, comments, linked records, and document links for source material.
+- Read each supplied source. When a request/ticket record is available through an authorized connector, check its description, relevant comments, linked records, and document links for additional evidence.
+- If the user supplies source files directly, proceed without asking for a ticket identifier or for unavailable system context.
 - Build a source inventory. Assign each accessible source a stable ID (`S1`, `S2`, ...). Classify links as product documents, design files, rollout trackers, team discussions, other, or referenced-but-not-linked.
 - Record any source that is mentioned but unavailable as a gap.
 
-Use the team's configured connectors when available. If a connector is unavailable or access fails, continue with accessible sources and report the limitation. Do not imply that inaccessible sources were reviewed.
+Use only the team's authorized, configured connectors. If a connector is unavailable or access fails, continue with accessible sources and report the limitation. Do not ask the user to configure a connector when they can provide the relevant source text or files instead. Do not imply that inaccessible sources were reviewed.
 
 ### 2. Read and extract evidence
 
@@ -45,11 +63,11 @@ If the user supplies a local article index, search it using terms derived from t
 
 ### 4. Synthesize
 
-Fill [references/research-summary-template.md](references/research-summary-template.md). Cite each material claim inline using the source ID and nearest useful heading or page (for example, `[S2, "Eligibility"]`). Mark inferences as `[Inferred]`; use `[Not found in inputs]` for missing facts. Keep strategy decisions out of the summary.
+Fill [references/research-summary-template.md](references/research-summary-template.md). Cite each material claim inline using the source ID and nearest useful heading or page (for example, `[S2, "Eligibility"]`). Mark inferences as `[Inferred]`; use `[Not found in inputs]` for missing facts. Keep strategy decisions out of the summary. For each source, distinguish its publication/update date from the date it was accessed when both are available.
 
 ### 5. Deliver and review
 
-Write the summary to the requested output location, or use a clear default such as `~/Documents/help-research/<request-id>-research-summary.md`. Do not overwrite an existing run; use a version suffix. Report the output path, a short recap, and the most important gaps. Ask the user to review factual accuracy and incorporate corrections.
+Write the summary to the requested output location. If none is requested, use a clear default such as `~/Documents/help-research/<topic>-research-summary.md`; use a neutral topic slug when there is no request identifier. Do not overwrite an existing run; use a version suffix. If the environment cannot write to that location, deliver the summary in the conversation or ask for an accessible location. Report the output path, a short recap, and the most important gaps. Ask the user to review factual accuracy and incorporate corrections.
 
 Posting a summary back to a ticket or another shared system is an external action. Do it only when the user explicitly requests it and the connected tool supports it.
 
