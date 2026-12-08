@@ -1,4 +1,4 @@
-# Existing Help Content Discovery
+# Find existing Help content
 
 Use this guide when the user provides an article index or an authorized search connector. This step is optional when neither is available; record that it was not performed.
 

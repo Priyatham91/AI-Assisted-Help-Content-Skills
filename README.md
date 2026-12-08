@@ -1,63 +1,59 @@
 # AI-Assisted Help Content Skills
 
-A reusable skill suite for teams that research product changes and update Help Center content. The examples and workflow are generic starting points; tailor connectors, writing rules, and approval steps to your organization.
+Three skills help technical writers research product changes and draft new or updated Help Center articles.
 
-## Skills
-
-| Skill | Purpose |
+| Skill | Use it to |
 |---|---|
-| [`content-research`](.claude/skills/content-research/) | Gather and summarize evidence from a product-change request and its source documents. |
-| [`content-update`](.claude/skills/content-update/) | Draft sourced updates to existing Help Center articles. |
-| [`content-create`](.claude/skills/content-create/) | Draft a new Help Center article from supplied evidence and editorial guidance. |
+| [`content-research`](.claude/skills/content-research/) | Gather product evidence and prepare a source-linked research summary. |
+| [`content-update`](.claude/skills/content-update/) | Compare a research summary with an existing article and propose supported edits. |
+| [`content-create`](.claude/skills/content-create/) | Draft a new article from product evidence and editorial guidance. |
 
-## Use with Claude Code or GitHub Copilot
+## Start a skill
 
-All three skills live in `.claude/skills/`, which Claude Code uses for project skills and GitHub Copilot also recognizes as a project-level skill location. This keeps one maintained copy of each skill.
+All three skill folders are in `.claude/skills/`. Claude Code reads project skills from this folder. GitHub Copilot CLI also supports this location, so the repository keeps one copy of each skill.
 
 ### Claude Code
 
-1. Install and sign in to Claude Code.
-2. Open a session from this repository's root:
-   ```bash
-   claude
-   ```
-3. Invoke a skill by name, or describe the task:
-   ```text
-   /content-research Research this change using the attached product brief and launch notes. Flag conflicts and gaps.
-   ```
-   ```text
-   /content-update Draft updates using the attached research summary and article HTML files.
-   ```
-   ```text
-   /content-create Draft a new task article using the attached research summary and writing guide.
-   ```
+Open a terminal with the repository folder as its current folder. Start Claude Code:
+
+```bash
+claude
+```
+
+Then invoke a skill by name:
+
+```text
+/content-research Research this change using the product brief and launch notes. Flag conflicts and gaps.
+/content-update Compare the research summary with the supplied article HTML. Propose supported edits and list questions to confirm.
+/content-create Draft a task article for workspace admins from the product brief. Use the attached writing guide.
+```
 
 ### GitHub Copilot CLI
 
-1. Install and sign in to Copilot CLI.
-2. Start a session from this repository's root:
-   ```bash
-   copilot
-   ```
-3. Confirm discovery with `/skills list`. Reload with `/skills reload` if the skill files were added while the session was open.
-4. Invoke `/content-research`, `/content-update`, or `/content-create`, or describe the task in plain language.
+Open a terminal with the repository folder as its current folder. Start Copilot CLI:
 
-## Integrations and inputs
+```bash
+copilot
+```
 
-The skills are instruction files; they do not contain file parsers, credentials, or integrations. They can work with text you paste and text files the assistant can open, including HTML. The assistant host must provide readable access to files; document, spreadsheet, PDF, and image contents may need host support or conversion to text. URLs need browser/web access, and internal tickets or documents need an authorized connector or readable export. If the assistant cannot access a source, provide its contents directly; the skills are instructed to report missing information rather than guess.
+Run `/skills list` to confirm Copilot found the skills. If you opened Copilot before adding the skills, run `/skills reload`. Then invoke `/content-research`, `/content-update`, or `/content-create`.
 
-To use local files, attach them in the chat or give the assistant paths it can access, then ask it to confirm which files it read. Copilot CLI supports `@relative/path` references and PDF/image attachments when using a model with image input. Claude Code can read files in its working folder and other files when permission is granted. For reliable spreadsheet input across hosts, export the relevant sheet to CSV if `.xlsx` cannot be read. See [ADOPTING.md](ADOPTING.md) for examples and checks.
+## Give the skill its sources
 
-When a Claude Code workflow needs PDF, Word, or Excel extraction, the skills check for Anthropic's matching document skill. If missing, they ask before suggesting the official plugin installation steps; they never install it automatically. This does not apply to Copilot, which uses its own file access and attachments.
+- **Research:** Provide product evidence, such as a brief, decision record, release notes, issue, launch notes, or relevant URLs. A ticket ID is optional.
+- **Update:** Provide a research summary and the current article as text, an accessible URL, or an HTML file.
+- **Create:** Provide product evidence, the reader's goal, and the intended audience.
 
-## Adopting the skills in another organization
+Paste source text into the prompt or give the assistant a path to a file it can open. Put local files in the repository folder or another accessible folder. Ask the assistant to confirm which files it read before it drafts.
 
-Start with [ADOPTING.md](ADOPTING.md) to map your source systems, editorial guidance, validation needs, output location, and review steps. Sources can be product documents, tickets, links, pasted text, uploaded files, screenshots, design material, rollout trackers, or existing Help content, depending on what the selected assistant can read. A ticket ID is optional. The skills are workflow instructions, not connectors. HTML article files are supported as inputs to `content-update`.
+For PDF, Word, or Excel files in Claude Code, the skills check for Anthropic's matching `pdf`, `docx`, or `xlsx` skill. If a skill is missing, they ask before suggesting Anthropic's official plugin. See [Adopting the skills](ADOPTING.md) for setup steps and Copilot file guidance. For images, use a model with vision support or provide a transcription.
 
-Use [EVALUATION.md](EVALUATION.md) to run a small pilot against known examples and record whether the output is accurate, traceable, useful, and appropriately cautious. Treat results as evidence for your environment; performance in one team does not establish performance in another.
+## What the skills do and don't do
 
-The [synthetic dry run](examples/dry-run/assessment.md) shows all three skills applied to fictional product sources, including conflicting facts and an uploaded HTML article. It is an example of the workflow, not a claim of real-world performance.
+The skills guide the assistant. They don't connect to company systems or publish articles. Use an authorized connector for internal sources, or provide an export the assistant can read. A writer must review each draft. For DITA or another structured format, provide the schema and validation rules. The skills don't claim compliance without validation.
 
-## Reuse and portfolio notes
+## Set up and evaluate
 
-This repository is a reusable workflow example, not a turnkey integration. Before using it in production, tailor the source systems, output locations, editorial guidance, and review process. Do not provide credentials or confidential source material in public prompts or outputs.
+- [Adopting the skills](ADOPTING.md) explains how to provide sources, style rules, and validation requirements.
+- [Evaluating the skills](EVALUATION.md) gives a pilot plan and review rubric.
+- [The synthetic dry run](examples/dry-run/assessment.md) shows the three skills handling fictional sources, conflicting facts, and an HTML article.

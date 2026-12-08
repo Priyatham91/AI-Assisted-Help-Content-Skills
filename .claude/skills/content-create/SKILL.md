@@ -1,15 +1,15 @@
 ---
 name: content-create
-description: Draft a new Help Center article from an approved research summary, source material, and the organization's editorial guidance. Use when asked to create a first draft for a new article or topic. Does not invent unsupported product behavior or publish content.
+description: Draft a new Help Center article from product evidence, audience, and editorial guidance. Use when asked for a first draft. Don't invent product behavior or publish content.
 ---
 
-# Content Create
+# Create an article
 
 Create a first draft of a new Help Center article that is grounded in supplied evidence and ready for a content owner to review.
 
-## This is a drafting aid
+## Purpose and limits
 
-The output is a proposal, not approved or published content. The content owner decides whether an article is needed, its final structure, and whether to publish it. Do not create multiple article concepts or make information-architecture decisions unless asked.
+The output is a proposal for a content owner to review. Don't decide whether an article is needed, create several article concepts, or change the information architecture unless asked.
 
 ## Inputs
 
@@ -21,29 +21,34 @@ The output is a proposal, not approved or published content. The content owner d
 | Topic type | Optional | Task, concept, or reference if the organization uses these types. Suggest one only when evidence supports it, and mark it for review. |
 | Output location | No | Default to `~/Documents/help-content/<topic>-new-article.md`; use a neutral topic name and add a version suffix rather than overwriting. |
 
-Ask for missing information that materially affects accuracy or audience. Do not block on optional metadata; mark it as not supplied.
+Ask for information that materially affects accuracy or audience. Mark optional details as not supplied; don't block the draft on them.
 
-### Reading document and image files
+### Read document and image files
 
-Text files and HTML can be read directly when available in the assistant's workspace or supplied as text. For PDF, Word (`.docx`), or Excel (`.xlsx`) sources, check the session's available skills for Anthropic's `pdf`, `docx`, or `xlsx` skill before attempting extraction. If running in Claude Code and the needed skill is unavailable, ask the user whether they want to install Anthropic's official `document-skills` plugin. If they agree, give them these Claude Code commands and wait for them to complete setup:
+- Read text and HTML files that are available in the workspace.
+- For PDF, Word (`.docx`), and Excel (`.xlsx`) files, check whether the matching `pdf`, `docx`, or `xlsx` skill is available.
+- In Claude Code, ask before suggesting Anthropic's official `document-skills` plugin. If the user agrees, show these commands and wait for them to install it:
 
 ```text
 /plugin marketplace add anthropics/skills
 /plugin install document-skills@anthropic-agent-skills
 ```
 
-Do not install it or run installation commands on the user's behalf. After installation, use the matching skill and verify that relevant pages, tables, footnotes, formulas, and worksheet names were extracted correctly. If the host is not Claude Code, the user declines, or the skill still cannot read the file, ask for the relevant text or a CSV export and record the limitation. For standalone images, use the host's vision capability if available; otherwise request a transcription. The document-skills plugin does not include a standalone image skill.
+- Don't install the plugin or run its commands.
+- After installation, use the matching skill and check relevant pages, tables, footnotes, formulas, and worksheet names.
+- In other assistants, use their file-attachment features. If extraction fails, ask for readable text or CSV.
+- For images, use vision if available. Otherwise ask for a transcription. Record extraction limits.
 
 ## Workflow
 
-1. Read `references/new-article-template.md` and `references/writing-checklist.md`. Use the author's organization style guide if supplied; otherwise follow the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/). If the guide is unavailable, use the checked-in checklist and state that fallback.
-2. Review the supplied research and source inventory. Distinguish verified facts, inferences, and unresolved gaps. If sources conflict, cite both sides and do not use disputed claims as settled instructions.
-3. Identify the reader's goal, audience, and the smallest article scope that satisfies it. If the requested scope implies multiple topics, flag that for the content owner instead of splitting or expanding the assignment silently.
-4. Draft only claims supported by the sources. Preserve exact interface labels only when they are explicitly supplied. Use `[Author: verify]` for uncertain wording or missing product details; never invent UI labels, steps, eligibility, dates, or links.
-5. Structure the draft for the requested format and the supplied editorial rules. If the team uses topic types, keep one type per article. Do not assume DITA, a CMS schema, or a metadata model unless the user supplies the required rules or an example.
-6. Include source references for factual statements, preferably using the source IDs and headings/links from the research summary. Keep citations distinguishable from publishable article text. If the requested deliverable must be publish-ready and the team's required metadata or validation rules were not supplied, identify that limitation instead of claiming readiness.
+1. Read `references/new-article-template.md` and `references/writing-checklist.md`. Follow the organization's style guide when supplied. Otherwise use the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/). If the guide is unavailable, use the checklist and say so.
+2. Review the research and source inventory. Separate verified facts, inferences, and unresolved gaps. If sources conflict, cite both sides. Don't present disputed claims as instructions.
+3. Identify the reader's goal, audience, and the smallest useful scope. If the request covers multiple topics, flag that for the content owner. Don't split or expand the assignment without asking.
+4. Draft only claims the sources support. Use exact interface labels only when the sources provide them. Mark uncertain details as `[Author: verify]`. Don't invent labels, steps, eligibility, dates, or links.
+5. Follow the requested format and editorial rules. Keep one topic type per article if the team uses them. Don't assume DITA, a CMS schema, or metadata requirements unless the user supplies the rules or an example.
+6. Cite factual claims with source IDs and headings or links from the research summary. Keep citations outside publishable article text. If metadata or validation rules are missing, say that the draft isn't ready to publish.
 7. Complete the checklist in `references/writing-checklist.md`, then write the draft to the requested location without overwriting prior work.
-8. Present the output path and a short summary. In the draft, include a dedicated **Questions to confirm** section for specific answers needed from a product owner or subject-matter expert; list access or validation limitations separately. Ask the content owner to review accuracy and suitability. If the user asks for DITA or another structured format, deliver only the level supported by the supplied schema/profile and available validation; otherwise label the result as a draft that still needs validation.
+8. Report the output location and summarize the draft. Add **Questions to confirm** for answers needed from a product owner or subject-matter expert. List access and validation limits separately. Ask the content owner to review the draft. For DITA or another structured format, validate against the supplied schema/profile. If you can't validate it, label the draft as unvalidated.
 
 ## Guardrails
 

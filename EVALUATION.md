@@ -1,6 +1,6 @@
-# Evaluating the Help Content Skills
+# Evaluating the help content skills
 
-Use a small, controlled pilot to check whether the skills help in a specific team's environment. This is a human review protocol, not an automated accuracy guarantee.
+Run a small pilot to see whether the skills help in your team's environment. This is a human review, not an automated accuracy guarantee.
 
 ## Pilot design
 

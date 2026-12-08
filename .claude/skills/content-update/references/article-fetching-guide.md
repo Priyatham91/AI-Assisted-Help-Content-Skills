@@ -1,4 +1,4 @@
-# Article Retrieval and Parsing Guide
+# Read an existing article
 
 Use an authorized browser or web connector for public Help Center pages. Users can also provide article text or upload an HTML file. Retrieval methods vary by environment; do not assume a particular tool is installed.
 
@@ -8,17 +8,17 @@ For each supplied URL, fetch the page if access is available. If it requires aut
 
 For uploaded HTML, inspect the readable article content and ignore scripts, styles, navigation, and unrelated page chrome. Do not execute embedded code.
 
-## Parse the article
+## Extract article content
 
 Capture:
 
-1. Title and canonical URL or article identifier, when available.
-2. Short description and body sections by heading.
-3. Steps and results for task-oriented content.
-4. Bold interface labels and related links.
-5. Last-updated date, when present.
+1. Title and canonical URL or article ID, if available.
+2. Short description and body sections, grouped by heading.
+3. Steps and results for task articles.
+4. Interface labels and related links.
+5. Last-updated date, if available.
 
-Classify topic type from structure and purpose: task, concept, or reference. Treat the classification as a working interpretation and flag uncertainty.
+Classify the topic as task, concept, or reference based on its purpose and structure. Flag uncertain classifications.
 
 ## Limitations
 

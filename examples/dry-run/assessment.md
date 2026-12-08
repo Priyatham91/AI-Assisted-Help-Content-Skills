@@ -1,6 +1,6 @@
 # Dry-run assessment
 
-> The scenario and all sources are synthetic. This dry run exercises instruction-following with supplied Markdown and HTML; it does not test live connectors, another assistant host, or factual accuracy against a real product.
+> The scenario and sources are fictional. This dry run uses Markdown and HTML files. It doesn't test live integrations or verify facts against a real product.
 
 ## Skills exercised
 

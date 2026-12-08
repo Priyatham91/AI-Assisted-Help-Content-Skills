@@ -1,6 +1,6 @@
-# Article Update Draft — Workspace JSON export
+# Article update draft — Workspace JSON export
 
-> Synthetic dry-run output. Proposed changes are not approved or publishable without owner review.
+> Synthetic dry-run output. A content owner must review these proposed changes before publication.
 
 | Field | Value |
 |---|---|
@@ -10,15 +10,14 @@
 | Prepared | 2026-12-08 |
 
 ## Update summary
-| Article | Topic type | Change scope | Confidence / status |
+| Article | Topic type | Change scope | Review status |
 |---|---|---|---|
-| Export workspace data | Task (working classification) | Moderate | Mixed: High for shared JSON/data-scope facts; Unresolved for requester, plan, timing, expiry, and CSV availability |
+| Export workspace data | Task (working classification) | Moderate | Needs confirmation |
 
 ## Article: Export workspace data
 - **URL:** Not supplied; local HTML fixture only.
 - **Topic type:** Task, inferred from the procedural content.
 - **Change scope:** Moderate.
-- **Confidence:** Mixed by proposed change; see below.
 - **Rationale:** The current article says CSV, while both the product brief and launch checklist describe JSON. The sources agree on the included/excluded data but disagree on requester role, plan eligibility, processing time, and link expiry. [Research summary §§2, 4, 5, 10]
 
 ### Current content

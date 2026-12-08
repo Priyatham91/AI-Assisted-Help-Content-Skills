@@ -1,11 +1,11 @@
-# Research Summary Template
+# Research summary template
 
-Use this evidence-focused outline. Cite material claims inline with a source ID and the closest useful heading or page (for example, `[S1, "Rollout schedule"]`). Complete each section with evidence or write `[Not found in inputs]`. Mark interpretations as `[Inferred]`. The section names and order are shared with the article-update skill.
+Use this outline for an evidence-focused summary. Cite material claims inline with a source ID and the nearest useful heading or page, such as `[S1, "Rollout schedule"]`. Mark interpretations as `[Inferred]`. Use `[Not found in inputs]` when a relevant fact is missing. Keep sections concise and omit details that don't apply.
 
 ```markdown
-# Research Summary — <feature or change>
+# Research summary — <feature or change>
 
-> Evidence summary for content planning. This document does not decide content strategy or draft articles.
+> Evidence summary for content planning. This summary doesn't decide content strategy or draft articles.
 
 | Field | Value |
 |---|---|
@@ -32,7 +32,7 @@ Use this evidence-focused outline. Cite material claims inline with a source ID 
 ## 4. Key user-facing behavior
 - <new or changed flow, steps, outcomes, and edge cases>
 
-## 5. Terminology and naming
+## 5. Terminology and names
 - <exact UI labels, feature names, and aliases; quote source wording>
 
 ## 6. Dependencies and timing
@@ -55,10 +55,10 @@ Use this evidence-focused outline. Cite material claims inline with a source ID 
 ## 9. Rollout and operational context
 - <supported markets, platform differences, launch gates, support impact, or not found>
 
-## 10. Gaps and open questions
+## 10. Gaps and questions
 - <missing or contradictory information, unavailable sources, stale dates, or questions to resolve; cite both sides of any conflict>
 
-## 11. Content implications to note
+## 11. Content implications
 - <neutral observations only; do not recommend a content plan>
 ```
 

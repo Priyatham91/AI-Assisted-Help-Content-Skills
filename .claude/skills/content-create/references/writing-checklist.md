@@ -1,10 +1,10 @@
-# Default Writing Guidance
+# Default writing guidance
 
-Unless the user supplies an organization's style guide, use the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/) as the editorial default. The checklist below is a quick aid, not a substitute for the full guide.
+Use the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/) unless the user supplies an organization's guide. This checklist is a quick aid, not a replacement for the full guide.
 
-When an organization-specific style guide is supplied, follow it where it differs from the Microsoft guide. If the supplied guide does not cover a question, use the Microsoft guide as the fallback.
+Follow the organization's guide where it differs from Microsoft's. Use the Microsoft guide for topics it doesn't cover.
 
-## Quick checklist
+## Checklist
 
 - Write for the intended audience and task. Prefer clear, direct language over jargon.
 - Use active voice where it makes the action clearer.

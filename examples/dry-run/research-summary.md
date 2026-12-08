@@ -1,4 +1,4 @@
-# Research Summary — Workspace JSON export
+# Research summary — Workspace JSON export
 
 > Synthetic dry-run output. All product facts and source materials in this example are fictional.
 
@@ -31,7 +31,7 @@
 - Completion time conflicts: usually within five minutes in S1 and one to two minutes in S2. [S1, “Workspace JSON export”; S2, “Permissions and rollout”]
 - Download-link expiry conflicts: 24 hours in S1 and seven days in S2. [S1, “Workspace JSON export”; S2, “Permissions and rollout”]
 
-## 5. Terminology and naming
+## 5. Terminology and names
 - Product brief and launch checklist say “JSON export.” The support FAQ says “CSV export.” The current interface label is reported as “Data export.” Confirm current product terminology before publication. [S1, “Workspace JSON export”; S2, “Permissions and rollout”; S3, “Export access”]
 
 ## 6. Dependencies and timing
@@ -65,7 +65,7 @@
 - Is the JSON export live, and is CSV still available? No current launch status was supplied.
 - The reason for the change, regional availability, and publication date were not supplied.
 
-## 11. Content implications to note
+## 11. Content implications
 - The supplied article's CSV statement differs from both product/launch sources, which describe JSON. Verify whether CSV remains available before removing that guidance.
 - Do not replace the requester, plan, completion-time, or link-expiry details until an owner resolves the conflicts.
 - A separate article about export contents could use the shared included/excluded fields, while clearly identifying any unresolved workflow details.

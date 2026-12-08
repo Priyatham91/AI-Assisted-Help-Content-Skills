@@ -1,73 +1,85 @@
-# Adopting the Help Content Skills
+# Adopting the help content skills
 
-Use this guide to configure the three skills for a team's workflow. The skills are reusable instructions; they do not include connectors, credentials, product knowledge, or an organization's policies.
+Use this guide to prepare the skills for your team's sources, editorial rules, and review process.
 
-## 1. Identify the materials and access
+## Provide the required inputs
 
-For each workflow, decide how the assistant will receive its inputs:
-
-| Workflow | Needed inputs | Examples of source access |
+| Skill | Required input | Useful context |
 |---|---|---|
-| Research | Change request and relevant product evidence | Authorized ticket/document connectors, links, pasted text, or files |
-| Update | Research summary and current article | Public URL, authorized browser, pasted article, or uploaded HTML/article file |
-| Create | Reviewed research summary or source material, plus article purpose and audience | Source links, pasted text, or files |
+| `content-research` | Readable sources that describe a product change | Source owner, update date, rollout details, and which source takes precedence |
+| `content-update` | A research summary and the current article | Article URL or file, style guide, and areas to focus on |
+| `content-create` | Product evidence, article purpose, and audience | Style guide, terminology, article template, and required format |
 
-Useful source material includes product briefs, launch/readiness documents, decision records, release notes, issue/ticket records, public or authorized internal URLs, pasted text, uploaded or workspace files, screenshots, design/mockup links, rollout trackers, discussion notes, existing Help articles, and article indexes. The skills themselves are Markdown instructions; they do not install parsers or connect to systems. They can use pasted text and readable text files, including HTML. Access to PDF, Word, spreadsheet, image, or other binary file contents depends on the assistant host's file-reading capability; convert or paste the relevant content if it cannot extract it. URLs require browser/web access. Internal systems require an authorized connector or an export the assistant can read. A ticket/request ID is optional and should only be needed when it helps locate related records. Do not give the assistant credentials in prompts or documents.
+Useful sources include:
 
-### Make source files available
+- Product briefs, decisions, release notes, tickets, and launch plans.
+- Rollout trackers and support notes.
+- Designs and screenshots.
+- Existing Help articles and article indexes.
 
-1. Attach the files in the assistant's chat interface, or place them in a folder the assistant is allowed to read.
-2. Name the files or paths in the prompt and invoke the skill. For example: `/content-research Use product-brief.pdf, rollout.csv, and screenshot.png as sources. First tell me which files you could read.`
-3. Check that the assistant confirms the expected files and extracts the relevant content before relying on its summary. If it cannot read a file, provide the relevant text, convert the document to a readable format, or use a host with support for that file type.
+Provide material the assistant can access. A ticket or request ID is optional; use it to find related records.
 
-For spreadsheets, export relevant sheets to CSV when the host cannot read `.xlsx`; include the sheet name and note formulas or formatting that affect meaning. For Word documents, export to PDF or copy the relevant text if `.docx` is not readable. For images, attach the image and use a model with vision support; if the image contains small text, provide a text transcription too. For PDFs, check that tables, footnotes, and scanned pages were extracted correctly.
+## Make sources available to the assistant
 
-### Optional document skills for Claude Code
+The skills are instruction files. They do not read files, install file readers, or connect to company systems on their own. The assistant app provides those capabilities.
 
-Anthropic publishes a Claude Code plugin with `pdf`, `docx`, `xlsx`, and `pptx` skills. When one of the first three formats is needed, the content skill should check whether the matching skill is available in the session. If it is missing, it should ask before offering installation. In Claude Code, the user can add the official marketplace and install the document skills with:
+### Text and HTML
+
+Paste source text into the prompt, or put a text or HTML file in the repository folder and name its path. Claude Code can read files in its working folder. Copilot CLI can include a file with `@relative/path`.
+
+Ask the assistant to list the files it read. If a file is missing, provide its contents another way.
+
+### PDF, Word, and Excel
+
+In Claude Code, the skills check whether Anthropic's `pdf`, `docx`, or `xlsx` skill is available. If the matching skill isn't available, the content skill asks whether you want to install Anthropic's official `document-skills` plugin. If you approve, run these commands in Claude Code:
 
 ```text
 /plugin marketplace add anthropics/skills
 /plugin install document-skills@anthropic-agent-skills
 ```
 
-The content skills do not install this plugin. It is specific to Claude Code; Copilot users need to use Copilot's file attachments or readable text exports. The document-skills plugin includes PDF/Word/Excel/PowerPoint handling, not a separate image skill. See Anthropic's [official skills repository](https://github.com/anthropics/skills) for the current plugin instructions.
+After installation, start or reload the Claude Code session if it asks you to. The content skills don't install the plugin.
 
-## 2. Supply local rules
+Copilot CLI supports PDF attachments when the selected model supports image input. If Copilot can't read a Word document, export it to PDF or text. If it can't read an Excel workbook, export the relevant sheets to CSV. Include each sheet's name and explain formulas or formatting that affect the data.
 
-Provide the assistant with the materials that should guide its work, such as:
+Check extracted text, tables, footnotes, scanned pages, formulas, and worksheet names before using them as evidence. If extraction misses important information, provide a readable version or record the gap.
 
-- Organization style guide and terminology list.
-- Approved product source-of-truth rules, including how to resolve conflicts and stale content.
-- Article types, templates, metadata, link conventions, and output format.
-- Applicable markup, CMS constraints, DITA specialization, XML schema, or Schematron rules when structured output is required.
-- Required human reviews and publication boundaries.
+### Images and links
 
-The skills use the current Microsoft Writing Style Guide only when no organization-specific guide is supplied. They do not claim DITA or schema compliance without the relevant rules and validation.
+Attach screenshots or images when the assistant supports vision. Include a transcription if an image contains small text.
 
-## 3. Agree on outputs and review
+To use a web page, provide its address and use an assistant with browser access. To use an internal ticket or document, connect an authorized tool or provide a readable export.
 
-Choose where drafts should be saved and who reviews factual accuracy, style, structure, and validation. Keep the source evidence visible in drafts. Decide whether outputs should be Markdown, HTML, DITA, or another format, and provide a validated example when the format has organization-specific conventions.
+## Add your organization's rules
 
-These skills create research summaries and draft proposals. They do not publish to a Help Center or decide whether a change should go live.
+Provide the local materials that should govern the work:
 
-## 4. Start with one representative change
+- Style guide and terminology list.
+- Rules for deciding which product source is authoritative.
+- Article templates, topic types, metadata, and link conventions.
+- Output format and any DITA specialization, schema, or Schematron rules.
+- Required reviewers and the approved publishing process.
 
-Run the workflow end to end on a change with accessible source material and an existing article, if applicable. Capture the source inputs, assistant output, reviewer corrections, and time spent. Use [EVALUATION.md](EVALUATION.md) to record what worked and what needs tuning before wider use.
+When you don't supply an organization style guide, the skills use the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/). Your guide takes precedence where it differs.
 
-## Setup brief to reuse
+For DITA or another structured format, provide the schema and validation rules. The skills don't claim compliance unless the output is checked against those rules.
 
-Copy and fill this brief when configuring the skills for a team:
+## Review before use
+
+Run the skills on a representative change. Ask a writer or subject-matter expert to compare the outputs with the sources and your team's process. Record corrections and review time. Use [Evaluating the skills](EVALUATION.md) to score the results and decide what to adjust.
+
+## Setup brief
+
+Copy this brief when you configure the skills:
 
 ```text
-Team/product:
-Authorized source systems and available connectors:
-How to identify authoritative sources and resolve conflicts:
-Organization style guide and terminology:
-Article types/templates and required metadata:
-Required output format and validation rules:
-Output location:
-Required human reviewers:
-Publication boundary (who may publish and through what approved process):
-Known source or access limitations:
+Product or team:
+Sources and how the assistant can access them:
+Rule for choosing authoritative sources:
+Style guide and terminology:
+Article templates and required metadata:
+Output format and validation rules:
+Required reviewers:
+Approved publishing process:
+Known access limits:
 ```

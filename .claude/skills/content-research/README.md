@@ -1,6 +1,6 @@
 # content-research
 
-Summarizes a product-change request and its source material for a Help Center content specialist. The skill produces an evidence-focused research summary; it does not make content-strategy decisions or draft articles.
+Summarizes product evidence for a Help Center content specialist. It records sources, facts, conflicts, and gaps. It doesn't choose an article strategy or draft article copy.
 
 ## Use it for
 
@@ -14,7 +14,7 @@ Summarizes a product-change request and its source material for a Help Center co
 /content-research Research this change using the attached product brief, launch notes, and screenshots. Cite the sources and call out conflicts or missing details.
 ```
 
-Provide any readable product source: a brief, decision record, release note, ticket or project record, URL, pasted text, or uploaded document/spreadsheet/HTML file. Screenshots, design links, rollout trackers, and discussion notes can also help when the assistant can access them. A ticket/request ID is optional; use it when it helps locate sources. If a link or file cannot be read, provide its contents or ask the skill to record the access gap.
+Provide readable product evidence, such as a brief, decision record, release note, ticket, URL, pasted text, or file. A ticket ID is optional. Name the sources you want reviewed. If the assistant can't read a file or link, provide its contents or ask it to record the gap.
 
 ## Limits
 
@@ -25,6 +25,6 @@ Material findings use source IDs from the inventory. Conflicts remain visible un
 ## Files
 
 - `SKILL.md` — workflow and guardrails.
-- `references/research-summary-template.md` — the aligned 11-section output structure.
+- `references/research-summary-template.md` — the research summary structure.
 - `references/source-guide.md` — common source types and extraction targets.
 - `references/content-discovery.md` — optional existing-content search.

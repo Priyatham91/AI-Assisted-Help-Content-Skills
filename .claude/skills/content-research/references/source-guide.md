@@ -1,10 +1,10 @@
-# Source Guide
+# Source guide
 
 This guide describes what to look for in common product-change sources. The exact connectors and permission setup vary by organization. Use only the tools enabled for the user, or work from source text and files they provide.
 
-## Request and related records
+## Requests and related records
 
-A work request may link to a separate launch or readiness record that contains richer product details. Review the supplied record and follow relevant links to paired requests, launch records, decisions, and documents. Collect candidate links from descriptions, comments, linked records, and document references. Distinguish inputs from output drafts.
+A work request may link to a launch or readiness record with more product detail. Follow relevant links to requests, launch records, decisions, and documents. Check descriptions, comments, and document references. Distinguish source material from draft outputs.
 
 Classify links as product document, design, rollout tracker, team discussion, other, or referenced-but-not-linked. Record inaccessible or missing materials as gaps.
 
@@ -19,11 +19,11 @@ Classify links as product document, design, rollout tracker, team discussion, ot
 
 ## Extraction targets
 
-Capture the feature name, user-visible change, expected customer experience, audience and product area, regions and languages, exact terms, launch timing, impacted support topics, and dependencies. Cite the source and section where practical.
+Capture the feature name, user-visible change, audience, product area, regions, languages, exact terms, launch timing, affected Help topics, and dependencies. Cite the source and section where practical.
 
-## Failure handling
+## When a source is unavailable
 
-If a source cannot be accessed, note the source and the failure in the inventory and gaps, then continue with available evidence. Never claim to have reviewed a source that was inaccessible. Do not silently discard a source or ask the user to make every skip decision; state the limitation clearly and continue where possible.
+If you can't access a source, list it in the source inventory and gaps. Continue with the sources you can read. Don't claim to have reviewed inaccessible material.
 
 ## Portability
 

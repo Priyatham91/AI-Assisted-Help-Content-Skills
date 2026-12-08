@@ -1,6 +1,6 @@
 # content-create
 
-Creates a first draft of a new Help Center article from an approved research summary or supplied source material. By default it uses the current Microsoft Writing Style Guide; a supplied organization style guide takes precedence. It includes a dedicated **Questions to confirm** section for details a product owner or subject-matter expert must resolve, keeps unsupported claims visible for review, and does not publish the result.
+Drafts a new Help Center article from product evidence. It uses the organization's style guide when supplied, flags unsupported details, and includes a **Questions to confirm** section. It doesn't publish the draft.
 
 ## Use it for
 
@@ -14,7 +14,7 @@ Creates a first draft of a new Help Center article from an approved research sum
 /content-create Draft an article for workspace admins using the attached product brief, support notes, and our writing guide. Cite factual claims and leave unresolved details for review.
 ```
 
-Provide readable source material such as a research summary, product brief, decision record, release notes, URL, pasted text, or uploaded document. Also give the reader's goal and audience. You can add an organization style guide, terminology list, article template, output format, and required schema or validation rules. The skill can only use sources it can access; provide text or files when a link cannot be opened.
+Provide readable product evidence and tell the skill what the reader needs to do and who the reader is. You can also provide a style guide, terminology list, article template, output format, and schema or validation rules. If the assistant can't open a file or link, provide readable text or ask it to record the gap.
 
 ## Output
 

@@ -1,6 +1,6 @@
 # content-update
 
-Drafts minimal, source-linked updates to existing Help Center articles using a research summary and current article content.
+Proposes evidence-backed edits to existing Help Center articles. It keeps current and proposed wording separate and doesn't publish changes.
 
 ## Example
 
@@ -8,7 +8,7 @@ Drafts minimal, source-linked updates to existing Help Center articles using a r
 /content-update Use the attached research summary and uploaded article HTML to propose evidence-backed updates. Flag any source conflicts instead of resolving them by guesswork.
 ```
 
-Provide the research/source summary plus current article content as an accessible URL, pasted text, or uploaded HTML/article file. You can include several articles, a content index, focus notes, and your organization's style guide or template. The assistant must be able to read the material; if a page is restricted or a file is unsupported, provide readable text or ask it to record the access gap.
+Provide a research summary and the current article as a URL, pasted text, or readable HTML file. You can provide multiple articles, an index, focus notes, and your style guide or template. If the assistant can't open a URL or file, provide readable text or ask it to record the gap.
 
 ## Output
 
@@ -24,5 +24,4 @@ The skill can only propose changes supported by the research summary. It cannot 
 
 - `references/article-fetching-guide.md` — retrieval and parsing guidance.
 - `references/style-guide-summary.md` — quick reference for the default Microsoft Writing Style Guide; a supplied organization guide overrides it.
-- `references/menu-of-services.md` — illustrative rollout framework; replace with approved team policy.
 - `references/update-output-template.md` — output structure.

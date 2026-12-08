@@ -1,10 +1,10 @@
-# Default Help Content Style Guidance
+# Default style for Help content
 
 Unless the user supplies an organization's style guide, use the current [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/) as the default. This file is a brief navigation aid, not a replacement for the full guide.
 
 When a team style guide is supplied, follow it where it differs. Use the Microsoft guide for topics the team guide does not address.
 
-## Practical checks for article updates
+## Article update checks
 
 - Write for the reader's task and use clear, direct language.
 - Prefer active voice when it makes the actor or action clearer.
